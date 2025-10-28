@@ -89,7 +89,7 @@ const Dashboard = () => {
               <ResponsiveContainer width="100%" height={250}>
                 <BarChart data={mockStatistics}>
                   <XAxis dataKey="day" stroke="hsl(var(--muted-foreground))" fontSize={12} />
-                  <Bar dataKey="expense" fill="hsl(var(--chart-brown))" radius={[8, 8, 0, 0]} />
+                  <Bar dataKey="expense" fill="hsl(var(--chart-expense))" radius={[8, 8, 0, 0]} />
                   <Bar dataKey="income" fill="hsl(var(--chart-income))" radius={[8, 8, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
@@ -132,10 +132,10 @@ const Dashboard = () => {
                   const bgColor = transaction.type === "income" 
                     ? "bg-success/10" 
                     : transaction.category === "Market" 
-                    ? "bg-pink-100" 
+                    ? "bg-accent/50" 
                     : transaction.category === "Quick Transfer"
-                    ? "bg-blue-100"
-                    : "bg-orange-100";
+                    ? "bg-primary/10"
+                    : "bg-muted";
                   
                   return (
                     <div key={transaction.id} className="flex items-center gap-3">
@@ -159,7 +159,7 @@ const Dashboard = () => {
           {/* Bottom Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Goals Card */}
-            <div className="bg-gradient-to-br from-pink-200 to-pink-100 rounded-2xl p-6 shadow-card">
+            <div className="bg-gradient-to-br from-pink-200/90 to-pink-100/80 dark:from-pink-900/40 dark:to-pink-800/30 rounded-2xl p-6 shadow-card">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-lg font-bold text-foreground">Goals</h3>
                 <div className="flex gap-2">
@@ -181,7 +181,7 @@ const Dashboard = () => {
             </div>
 
             {/* Spending Overview */}
-            <div className="bg-gradient-to-br from-blue-200 to-blue-100 rounded-2xl p-6 shadow-card">
+            <div className="bg-gradient-to-br from-blue-200/90 to-blue-100/80 dark:from-blue-900/40 dark:to-blue-800/30 rounded-2xl p-6 shadow-card">
               <h3 className="text-lg font-bold text-foreground mb-6">Spending Overview</h3>
               <div className="space-y-3">
                 {mockSpendingOverview.map((item, index) => (
@@ -196,7 +196,7 @@ const Dashboard = () => {
             </div>
 
             {/* Quick Transfer */}
-            <div className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-6 shadow-card">
+            <div className="bg-gradient-to-br from-gray-900 to-gray-800 dark:from-gray-800 dark:to-gray-900 rounded-2xl p-6 shadow-card">
               <div className="flex items-center justify-between mb-6">
                 <h3 className="text-lg font-bold text-white">Quick Transfer</h3>
                 <div className="flex gap-2">

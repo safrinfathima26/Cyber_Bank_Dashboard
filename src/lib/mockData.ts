@@ -91,9 +91,9 @@ export const mockSpendingOverview = [
 ];
 
 export const mockQuickTransferUsers = [
-  { id: "1", name: "Mike", avatar: "M" },
-  { id: "2", name: "Steve", avatar: "S" },
-  { id: "3", name: "Clark", avatar: "C" }
+  { id: "1", name: "Shiva", avatar: "S" },
+  { id: "2", name: "Deepak", avatar: "D" },
+  { id: "3", name: "Pravin", avatar: "P" }
 ];
 
 export const mockInvestments = [

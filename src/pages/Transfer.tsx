@@ -71,7 +71,7 @@ const Transfer = () => {
         <Header title="Transfer" />
         
         <main className="flex-1 p-8">
-          <Dialog open={!isAuthenticated} onOpenChange={() => {}}>
+          <Dialog open={!isAuthenticated} onOpenChange={(open) => !open && navigate(-1)}>
             <DialogContent className="sm:max-w-md">
               <DialogHeader>
                 <DialogTitle>Authentication Required</DialogTitle>
